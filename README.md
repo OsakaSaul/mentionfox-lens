@@ -9,7 +9,7 @@ Every run shows a large colour **mode bar** at the top of both results tabs (tea
 
 Built for the [#BuildHybridAI 2026 hackathon](https://firebasehybridaihackathon.devpost.com/) with **Firebase AI Logic hybrid inference**: the model runs on-device with **Gemini Nano in Chrome** when it is available, and falls back to the cloud when it is not.
 
-Free to use. No account, no paywall, and nothing about the page goes to MentionFox servers. The one exception, only in builds with the Check button turned on (off since 0.2.0), is that button (below), which sends a single sentence, its site and its archive date to our own server (api.foxapis.com) to verify that one claim. The two links at the bottom of the panel open MentionFox in a new tab and are the only upsell: "Verify these claims against public registers" goes to the MentionFox Source Check page (`/source-check`) and "Find contact details for a decision maker" goes to the MentionFox Find Contact tool (`/tools/find-contact`), both with `utm_source=lens&utm_medium=extension&utm_campaign=hybridai`.
+Free to use. No account and no paywall. **Where your page goes:** the Quick private scan reads it on your computer when your Chrome has the built-in on-device model. Otherwise, and for Deep scan, the public build (0.2.2, the Chrome Web Store build) sends the page text to MentionFox's server for the scan, with free daily limits; see [Privacy](#privacy). The two links at the bottom of the panel open MentionFox in a new tab and are the only upsell: "Verify these claims against public registers" goes to the MentionFox Source Check page (`/source-check`) and "Find contact details for a decision maker" goes to the MentionFox Find Contact tool (`/tools/find-contact`), both with `utm_source=lens&utm_medium=extension&utm_campaign=hybridai`.
 
 <!-- Screenshots: add real captures from a Chrome with the on-device model (see "What the owner must test"). -->
 | Claim X-ray | AI view | Highlights in place |
@@ -19,6 +19,8 @@ Free to use. No account, no paywall, and nothing about the page goes to MentionF
 The screenshots above are **test-harness captures with a mocked model on a synthetic fixture page** (see "Verification"). They show the UI, not real model output. The real cloud path was also run on saved real pages; what was measured is written up in [`docs/real-runs/NOTES.md`](docs/real-runs/NOTES.md). On 2026-11-27 the saved copies of other sites' pages, and the screenshots and raw results made from them, were removed from this repository (T3188).
 
 ## How hybrid inference is used
+
+This section describes developer builds (`npm run build:dev`) and the hackathon judging build. In the public build (`npm run build`), the cloud part of a scan goes to MentionFox's server instead; see [Privacy](#privacy).
 
 All AI calls live in [`src/ai.js`](src/ai.js) and run in the side panel (an extension page), where Chrome's `LanguageModel` API is visible to the SDK.
 
@@ -54,13 +56,16 @@ Cloud fallback model: the SDK's hybrid default, `gemini-3.5-flash-lite` (set in 
 
 ## Privacy
 
-- On-device where possible: when Chrome can run the on-device model, the page text never leaves your computer.
-- Cloud fallback: when it cannot, the page text is sent to **Firebase AI Logic** (Google), and only when you click **Analyze**. Nothing is sent when you just browse.
-- Analysis sends nothing to MentionFox servers and the extension has no analytics. The one exception is the optional **Check** button on a claim card: it sends that single sentence, the site's domain and (on a web.archive.org page) the snapshot date to our own server (`POST https://api.foxapis.com/v1/lens/check`), which runs our claims-check engine on it and answers with a verdict and up to 3 sources. The page itself is never sent. What is kept on our side: a daily total of checks; a record of each check in the checking service's database (the sentence inside a short fixed note with the domain and date, the verdict, reason and source links), not linked to the user and with no automatic deletion yet; the web searches made from the sentence are cached for 30 days; the route's own code does not log the sentence. The sentence is passed to a search provider and an AI provider that work for us. Deleted on request (hello@foxapis.com). Details: https://foxapis.com/lens/privacy/ (updated 2026-11-24). 5 free checks a day per install, 100 a day across all users.
+**Public build (0.2.2, the Chrome Web Store build).** The Quick private scan reads the page on your computer when your Chrome has the built-in on-device model; the panel says On-device and nothing from the page leaves your computer. Deep scan, and the Quick private scan when there is no on-device model, send the page text to MentionFox's server, where an AI provider working for us reads it, only when you click; the panel says Cloud. Our server does not store the text. The AI provider may keep it for a short time under its own terms. To enforce the free daily limits (10 cloud scans per install, 20 per IP address and 100 for all users together), Lens sends a random install ID and the server sees your IP address; the limit counters keep only scrambled forms of both and are deleted after about two days. Nothing is sent when you just browse. Cloud scans work from the store install only: the server refuses an unpacked copy. Privacy policy: https://foxapis.com/lens/privacy/
+
+**Developer builds and the hackathon judging build.** The cloud part goes to the cloud service named under "How hybrid inference is used", not to MentionFox's server.
+
+- The extension has no analytics.
+- The optional **Check** button on a claim card, only in builds with it turned on (off since 0.2.0), sends that single sentence, the site's domain and (on a web.archive.org page) the snapshot date to our own server (`POST https://api.foxapis.com/v1/lens/check`), which runs our claims-check engine on it and answers with a verdict and up to 3 sources. The page itself is never sent. What is kept on our side: a daily total of checks; a record of each check in the checking service's database (the sentence inside a short fixed note with the domain and date, the verdict, reason and source links), not linked to the user and with no automatic deletion yet; the web searches made from the sentence are cached for 30 days; the route's own code does not log the sentence. The sentence is passed to a search provider and an AI provider that work for us. Deleted on request (hello@foxapis.com). Details: https://foxapis.com/lens/privacy/ (updated 2026-11-24). 5 free checks a day per install, 100 a day across all users.
 - The extension reads a tab only when you act on it: it uses `activeTab` and `chrome.scripting` on demand. There is no always-on content script and no host permission.
 - The links to MentionFox carry only UTM tags, never page content.
 
-Permissions: `activeTab`, `scripting`, `sidePanel`. Nothing else.
+Permissions: `activeTab`, `scripting`, `sidePanel`, `storage` (small settings in the browser, including the random install ID). No host permission.
 
 ## Judges' path
 
