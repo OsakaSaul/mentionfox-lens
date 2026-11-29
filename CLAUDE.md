@@ -10,3 +10,7 @@ Versions: bump by .1 (0.1.0 -> 0.1.1), never .5 or .05.
 Files Saul must open, upload or load (store zips, screenshots, listing text, anything he acts on) go on his Desktop
 (C:\Users\ritekit\Desktop) in ONE clearly named folder per deliverable, e.g. "GetFoxChat Store Upload". Reports (cc_reports),
 scratch files and logs never go on the Desktop. Never move or delete Saul's own Desktop files.
+
+## PROMPTS HIT (Saul 2026-11-30, T3390; every Fox repo)
+If an approval (y/n) prompt appeared during a task, end your report with PROMPTS HIT: the exact tool and command or
+file for each, and whether it was answered. Claude uses this to avoid such steps in away tasks.
