@@ -11,6 +11,11 @@ Files Saul must open, upload or load (store zips, screenshots, listing text, any
 (C:\Users\ritekit\Desktop) in ONE clearly named folder per deliverable, e.g. "GetFoxChat Store Upload". Reports (cc_reports),
 scratch files and logs never go on the Desktop. Never move or delete Saul's own Desktop files.
 
+## Chrome Web Store ledger (T3404, 2026-11-30)
+Rule: before ANY store task, read this ledger. Never rebuild a pack for an already submitted version. Chrome blocks extensions on the Web Store dashboard, so the owner clicks there.
+- SUBMITTED FOR REVIEW 2026-11-28: MentionFox Lens 0.2.2 (item nfoakcmabfgnepdolgoddmnlaeacdijd, 12:09 JST).
+This repository is public: account details and other products are in the private ledger.
+
 ## PROMPTS HIT (Saul 2026-11-30, T3390; every Fox repo)
 If an approval (y/n) prompt appeared during a task, end your report with PROMPTS HIT: the exact tool and command or
 file for each, and whether it was answered. Claude uses this to avoid such steps in away tasks.
