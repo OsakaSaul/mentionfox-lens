@@ -221,4 +221,4 @@ Lens is hybrid: the same Analyze click uses the private on-device model when it 
 
 ---
 
-Part of the Fox family, made by one developer: [FoxAPIs](https://foxapis.com), [FoxPlug](https://foxplug.com), [GetFoxChat](https://getfoxchat.com) and [MentionFox](https://mentionfox.com). Every product is listed at https://github.com/OsakaSaul/OsakaSaul .
+Part of the Fox family, made by one developer: [FoxAPIs](https://foxapis.com), [FoxPlug](https://foxplug.com/?utm_source=github&utm_medium=readme&utm_campaign=mentionfox-lens), [GetFoxChat](https://getfoxchat.com/?utm_source=github&utm_medium=readme&utm_campaign=mentionfox-lens) and [MentionFox](https://mentionfox.com/?utm_source=github&utm_medium=readme&utm_campaign=mentionfox-lens). Every product is listed at https://github.com/OsakaSaul/OsakaSaul .
