@@ -218,3 +218,7 @@ Lens is hybrid: the same Analyze click uses the private on-device model when it 
 - **Cloud**: run Analyze while the chip still says "On-device model: downloading NN%" (or "not downloaded yet"). The mode bar turns blue: "Cloud (on-device not ready) · 3.2 seconds". A profile or browser without Gemini Nano shows plain "Cloud".
 - **On-device**: wait until the chip turns green, "On-device model ready", then press **Run again** (next to the status line). The mode bar turns teal: "On-device · 1.4 seconds".
 - The download keeps running in the background and the chip updates by itself, so the natural order for a video is: first run (Cloud), wait for green, **Run again** (On-device).
+
+---
+
+Part of the Fox family, made by one developer: [FoxAPIs](https://foxapis.com), [FoxPlug](https://foxplug.com), [GetFoxChat](https://getfoxchat.com) and [MentionFox](https://mentionfox.com). Every product is listed at https://github.com/OsakaSaul/OsakaSaul .
