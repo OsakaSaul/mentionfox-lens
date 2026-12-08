@@ -25,3 +25,7 @@ mentionfox.com (MentionFox), foxplug.com (FoxPlug), getfoxchat.com (GetFoxChat, 
 
 ## CHATSRAT AND SCRIPTSOLD (T4024)
 ChatsRat (chatsrat.com) and Scriptsold (scriptsold.com) are our sites, each with its own section in the private repos' CLAUDE.md. This repository is public: never copy their repo, hosting, database or deploy details into it.
+
+## LOCAL BUILDS AND PROCESSES (T4051)
+Never run a full MentionFox page build locally; the daily server run builds it. After each task, stop any node, vite or
+tsc process the task started (never one that another session started).
