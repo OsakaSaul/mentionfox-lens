@@ -29,3 +29,8 @@ ChatsRat (chatsrat.com) and Scriptsold (scriptsold.com) are our sites, each with
 ## LOCAL BUILDS AND PROCESSES (T4051)
 Never run a full MentionFox page build locally; the daily server run builds it. After each task, stop any node, vite or
 tsc process the task started (never one that another session started).
+
+## CC QUEUE: STOP WHEN EMPTY (Saul 2026-12-08, T4063; every repo)
+When no claimable row exists (status queued, created_at <= now), write nothing, say QUEUE EMPTY - STOPPED in one line, and stop.
+Do not poll, sleep, or schedule re-checks. Saul or Claude restarts you. Dated future rows are not a reason to wait.
+Why: idle windows were spending weekly usage by re-checking an empty queue every few minutes.
