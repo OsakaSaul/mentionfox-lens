@@ -1,0 +1,27 @@
+name: Dead-API Guard
+
+# Row 4896 (2026-12-12; same as foxapis row 4879): fails the push or pull request when code calls an API that has shut down or is
+# retiring (BLOCK) or has moved or been restricted (WARN, because of --strict). The guard is a pinned copy
+# in tools/dead-api-guard (lcncagents dead-api-guard 0.2.1, commit f5237225; see PINNED.md), so it never
+# changes under CI by itself. No secret, no paid service, no network calls; about 20 seconds of ubuntu time.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Scan the whole tree (strict)
+        run: node tools/dead-api-guard/bin/dead-api-guard.mjs --strict .
