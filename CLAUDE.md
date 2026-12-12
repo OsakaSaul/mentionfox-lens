@@ -31,6 +31,6 @@ Never run a full MentionFox page build locally; the daily server run builds it. 
 tsc process the task started (never one that another session started).
 
 ## CC QUEUE: STOP WHEN EMPTY (Saul 2026-12-08, T4063; every repo)
-When no claimable row exists (status queued, created_at <= now), write nothing, say QUEUE EMPTY - STOPPED in one line, and stop.
+When no claimable row exists, stop with ONE line; never a bare QUEUE EMPTY while rows wait (T9872). Count first: `select count(*) filter (where created_at <= now()) claimable_now, count(*) total_queued, min(created_at) filter (where created_at > now()) next_unlock from cc_tasks where status='queued';` If total_queued > 0: `0 claimable now, <total_queued> staggered for later, next unlocks at <next_unlock, YYYY-MM-DD HH:MM UTC> - STOPPED`. Only when total_queued = 0: `QUEUE EMPTY - STOPPED`.
 Do not poll, sleep, or schedule re-checks. Saul or Claude restarts you. Dated future rows are not a reason to wait.
 Why: idle windows were spending weekly usage by re-checking an empty queue every few minutes.
